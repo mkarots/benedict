@@ -113,6 +113,13 @@ class TestClaudeLLMResponses:
             llm.generate(messages=[{"role": "user", "content": "Hi"}])
 
 
+def test_llm_package_does_not_export_the_provider_default():
+    import benedict.llm as llm
+
+    assert "DEFAULT_ANTHROPIC_MODEL" not in llm.__all__
+    assert not hasattr(llm, "DEFAULT_ANTHROPIC_MODEL")
+
+
 def test_default_model_is_documented_once():
     configuration = (REPO_ROOT / "docs" / "configuration.md").read_text(encoding="utf-8")
     assert DEFAULT_ANTHROPIC_MODEL in configuration

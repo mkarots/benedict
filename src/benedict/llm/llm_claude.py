@@ -59,7 +59,10 @@ class ClaudeLLM:
         if not api_key:
             raise ValueError("ANTHROPIC_API_KEY not found in environment")
 
-        self.model = model or os.getenv("ANTHROPIC_MODEL", DEFAULT_ANTHROPIC_MODEL)
+        resolved = os.getenv("ANTHROPIC_MODEL", DEFAULT_ANTHROPIC_MODEL)
+        if model:
+            resolved = model
+        self.model = resolved
 
         self.client = Anthropic(api_key=api_key)
         logger.info(f"Initialized Claude LLM with model {self.model}")
