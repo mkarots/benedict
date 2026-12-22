@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Design plan and ADR for Operator UI token usage: billed counts on every LLM stage, turn totals, and a spend ledger that survives `runs.jsonl` rotation ([#131](https://github.com/mkarots/benedict/issues/131)). See [docs/TOKEN_USAGE.md](docs/TOKEN_USAGE.md).
 
+## [0.8.15] - 2026-12-22
+
+### Changed
+- The unattended progress loop stays off unless `BENEDICT_PROGRESS=1`. A local run no longer posts in Slack or runs `gh issue create` two minutes after startup. `@benedict progress` uses the same switch. [Progress loop](docs/PROGRESS.md) is the page for that behavior.
+
 ## [0.8.14] - 2026-12-22
 
 ### Fixed
