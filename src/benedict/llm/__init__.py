@@ -2,11 +2,11 @@
 
 from typing import Optional
 
-from .llm_claude import ClaudeLLM
+from .llm_claude import DEFAULT_ANTHROPIC_MODEL, ClaudeLLM
 from .llm_mock import MockLLM
 from .protocol import LLM
 
-__all__ = ["LLM", "ClaudeLLM", "MockLLM", "create_llm"]
+__all__ = ["LLM", "ClaudeLLM", "MockLLM", "DEFAULT_ANTHROPIC_MODEL", "create_llm"]
 
 
 def create_llm(provider: str = "claude", model: Optional[str] = None) -> LLM:
@@ -14,7 +14,7 @@ def create_llm(provider: str = "claude", model: Optional[str] = None) -> LLM:
 
     Args:
         provider: Provider name ("claude" or "mock")
-        model: Optional model name (for Claude, defaults to ANTHROPIC_MODEL env var or claude-3-5-sonnet-20241022)
+        model: Optional model name (for Claude, ANTHROPIC_MODEL or DEFAULT_ANTHROPIC_MODEL)
 
     Returns:
         LLM instance

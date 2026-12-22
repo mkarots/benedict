@@ -9,7 +9,7 @@ SLACK_BOT_TOKEN=xoxb-your-bot-token-here
 SLACK_APP_TOKEN=xapp-your-app-token-here
 ANTHROPIC_API_KEY=your-anthropic-api-key
 # Optional
-# ANTHROPIC_MODEL=claude-3-5-sonnet-20241022
+# ANTHROPIC_MODEL=claude-sonnet-5-6
 # BENEDICT_REPO_SOURCE_DIRS=/Users/you/Projects,/opt/repos
 ```
 
@@ -18,7 +18,7 @@ ANTHROPIC_API_KEY=your-anthropic-api-key
 | `SLACK_BOT_TOKEN` | required | Slack bot token |
 | `SLACK_APP_TOKEN` | required | Slack Socket Mode token |
 | `ANTHROPIC_API_KEY` | optional | Claude. Without it, Slack runs in stub mode and MCP `ask_benedict` is unavailable. |
-| `ANTHROPIC_MODEL` | `claude-3-5-sonnet-20241022` | Claude model id |
+| `ANTHROPIC_MODEL` | `claude-sonnet-5-6` | Claude model id |
 | `BENEDICT_DATA_DIR` | `~/.benedict` | Root for state, workspaces, and ChromaDB. Slack bot and `benedict-mcp` must share this. |
 | `BENEDICT_WORKSPACES_DIR` | `{data_dir}/workspaces` | Per-channel workspaces |
 | `BENEDICT_WORKSPACE_COPY_MODE` | `symlink` | `symlink` or `copy` |

@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Design plan and ADR for Operator UI token usage: billed counts on every LLM stage, turn totals, and a spend ledger that survives `runs.jsonl` rotation ([#131](https://github.com/mkarots/benedict/issues/131)). See [docs/TOKEN_USAGE.md](docs/TOKEN_USAGE.md).
 
+## [0.8.14] - 2026-12-22
+
+### Fixed
+- Default Claude model is `claude-sonnet-5-6`. `claude-3-5-sonnet-20241022` is retired, so the first question failed when `ANTHROPIC_MODEL` was unset. Replies use the text blocks, and tool-use turns send thinking blocks back.
+
 ## [0.8.13] - 2026-09-18
 
 ### Fixed
