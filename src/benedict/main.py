@@ -14,7 +14,7 @@ from benedict.agent import RepoAgent
 from benedict.paths import get_data_dir, load_runtime_env
 from benedict.conversation_history_indexer import create_conversation_history_indexer
 from benedict.conversation_repository import create_conversation_repository
-from benedict.llm import create_llm
+from benedict.llm import ClaudeLLM, create_llm
 from benedict.repo_reader import create_repo_reader
 from benedict.semantic_indexer import create_semantic_indexer
 from benedict.slack.app import create_slack_app
@@ -202,7 +202,7 @@ def main() -> None:
             workspaces_dir=Path(workspaces_dir),
             chroma_path=Path(chroma_db_path),
             started_at=datetime.now(timezone.utc),
-            model=os.environ.get("ANTHROPIC_MODEL", "claude-3-5-sonnet-20241022"),
+            model=llm.model if isinstance(llm, ClaudeLLM) else "",
             copy_mode=copy_mode,
         )
     )

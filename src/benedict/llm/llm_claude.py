@@ -1,6 +1,6 @@
 """Claude LLM Implementation
 
-Anthropic Claude 3.5 Sonnet implementation of LLM protocol.
+Anthropic Claude implementation of the LLM protocol.
 """
 
 import os
@@ -9,6 +9,40 @@ from typing import Optional, List, Dict, Any, Union
 from anthropic import Anthropic
 
 logger = logging.getLogger(__name__)
+
+# Current Sonnet on the Claude API. Override with ANTHROPIC_MODEL.
+DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-6"
+
+
+def _content_block(item: Any) -> Dict[str, Any]:
+    """Copy one response block into a dict the next request can send back."""
+    if isinstance(item, dict):
+        return dict(item)
+    dump = getattr(item, "model_dump", None)
+    if callable(dump):
+        data = dump(exclude_none=True)
+        if isinstance(data, dict):
+            return data
+    block_type = getattr(item, "type", None)
+    if block_type == "text":
+        return {"type": "text", "text": getattr(item, "text", "") or ""}
+    if block_type == "tool_use":
+        return {
+            "type": "tool_use",
+            "id": item.id,
+            "name": item.name,
+            "input": item.input,
+        }
+    if block_type == "thinking":
+        block: Dict[str, Any] = {
+            "type": "thinking",
+            "thinking": getattr(item, "thinking", "") or "",
+        }
+        signature = getattr(item, "signature", None)
+        if signature:
+            block["signature"] = signature
+        return block
+    return {"type": str(block_type or "unknown")}
 
 
 class ClaudeLLM:
@@ -25,9 +59,10 @@ class ClaudeLLM:
         if not api_key:
             raise ValueError("ANTHROPIC_API_KEY not found in environment")
 
-        # Default to claude-3-5-sonnet-20241022 (latest stable as of 2025)
-        # Can be overridden via ANTHROPIC_MODEL environment variable
-        self.model = model or os.getenv("ANTHROPIC_MODEL", "claude-3-5-sonnet-20241022")
+        resolved = os.getenv("ANTHROPIC_MODEL", DEFAULT_ANTHROPIC_MODEL)
+        if model:
+            resolved = model
+        self.model = resolved
 
         self.client = Anthropic(api_key=api_key)
         logger.info(f"Initialized Claude LLM with model {self.model}")
@@ -116,29 +151,19 @@ class ClaudeLLM:
 
             response = self.client.messages.create(**api_kwargs)
 
-            # Check if response contains tool use (may follow a text block)
+            # Sonnet 5.6 can start with a thinking block. Read text by type, and
+            # send every block back on a tool turn, including empty thinking blocks.
             if response.content and len(response.content) > 0:
-                tool_calls = []
-                assistant_content = []
-                for content_item in response.content:
-                    item_type = getattr(content_item, "type", None)
-                    if item_type == "tool_use":
-                        tool_call = {
-                            "id": content_item.id,
-                            "name": content_item.name,
-                            "input": content_item.input,
-                        }
-                        tool_calls.append(tool_call)
-                        assistant_content.append(
-                            {
-                                "type": "tool_use",
-                                "id": content_item.id,
-                                "name": content_item.name,
-                                "input": content_item.input,
-                            }
-                        )
-                    elif item_type == "text":
-                        assistant_content.append({"type": "text", "text": content_item.text})
+                assistant_content = [_content_block(item) for item in response.content]
+                tool_calls = [
+                    {
+                        "id": block["id"],
+                        "name": block["name"],
+                        "input": block.get("input") or {},
+                    }
+                    for block in assistant_content
+                    if block.get("type") == "tool_use"
+                ]
 
                 if tool_calls:
                     return {
@@ -146,8 +171,12 @@ class ClaudeLLM:
                         "assistant_content": assistant_content,
                     }
 
-                first_content = response.content[0]
-                return first_content.text if hasattr(first_content, "text") else str(first_content)
+                texts = [
+                    block["text"]
+                    for block in assistant_content
+                    if block.get("type") == "text" and block.get("text")
+                ]
+                return "\n".join(texts)
             else:
                 return ""
 

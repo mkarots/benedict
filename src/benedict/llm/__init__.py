@@ -14,7 +14,7 @@ def create_llm(provider: str = "claude", model: Optional[str] = None) -> LLM:
 
     Args:
         provider: Provider name ("claude" or "mock")
-        model: Optional model name (for Claude, defaults to ANTHROPIC_MODEL env var or claude-3-5-sonnet-20241022)
+        model: Optional model name passed to the provider. When omitted, the provider uses its own default.
 
     Returns:
         LLM instance
