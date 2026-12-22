@@ -14,7 +14,7 @@ A background cycle in the Slack process. For every onboarded channel it builds a
 Benedict was a reactive Q&A bot. Nothing happened unless you @mentioned it or Cursor called MCP. Projects did not move overnight. This loop is how Benedict spends idle time on the next milestone step.
 
 **When to use:**
-- Leave `make run` up. The first cycle runs after a short delay, then on an interval.
+- Set `BENEDICT_PROGRESS=1` and leave `make run` up. The first cycle runs after a short delay, then on an interval. Without that variable the timer does not start.
 - Force a cycle from Slack: `@benedict progress` (this channel) or `@benedict progress all` (every onboarded repo).
 - Reply in a progress-question thread when Benedict is blocked on a decision.
 
@@ -94,7 +94,7 @@ A human reply in the pending question thread clears the wait (no mention require
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `BENEDICT_PROGRESS` | `1` | Set `0` to disable the loop |
+| `BENEDICT_PROGRESS` | `0` (off) | Set `1` to enable the unattended loop |
 | `BENEDICT_PROGRESS_INTERVAL_S` | `21600` (6 hours) | Time between full cycles |
 | `BENEDICT_PROGRESS_START_DELAY_S` | `120` | Delay before the first cycle |
 
@@ -114,7 +114,7 @@ Output:
 
 ## 6. Happy Path Example
 
-Step 1: You onboard `#widget` to `acme/widget` and leave `make run` up.
+Step 1: You set `BENEDICT_PROGRESS=1`, onboard `#widget` to `acme/widget`, and leave `make run` up.
 
 Step 2: Two minutes later the loop snapshots the repo. Open issues do not cover the next README milestone. Claude returns `issue`.
 

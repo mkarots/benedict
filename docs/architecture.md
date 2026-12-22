@@ -294,7 +294,7 @@ Step 4: In Cursor, `ask_benedict` answers from the same index. No Slack history.
 
 Step 5: A local client posts `POST http://127.0.0.1:8766/v1/chat` with that channel id. `RepoAgent.handle_conversation` runs. The row is `source=phone`.
 
-Step 6: Hours later the progress loop snapshots the repo, files one issue or asks one question, and records `source=progress`.
+Step 6: With `BENEDICT_PROGRESS=1`, hours later the progress loop snapshots the repo, files one issue or asks one question, and records `source=progress`. Without that variable the timer does not start.
 
 Result: one repo, one memory, four surfaces, a visible trace. Nothing left the workspace except `gh` / `ntn` / Slack as those tools allow.
 

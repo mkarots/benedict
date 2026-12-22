@@ -34,7 +34,7 @@ ANTHROPIC_API_KEY=your-anthropic-api-key
 | `BENEDICT_CHAT_API` | `1` | Localhost JSON chat for phone/other clients. Set `0` to disable. |
 | `BENEDICT_CHAT_API_HOST` | `127.0.0.1` | Chat API bind address (keep loopback) |
 | `BENEDICT_CHAT_API_PORT` | `8766` | Chat API port. `POST /v1/chat`, `GET /health`. |
-| `BENEDICT_PROGRESS` | `1` | Unattended progress loop. Set `0` to disable. |
+| `BENEDICT_PROGRESS` | `0` | Unattended progress loop. Set `1` to enable. |
 | `BENEDICT_PROGRESS_INTERVAL_S` | `21600` | Seconds between full progress cycles |
 | `BENEDICT_PROGRESS_START_DELAY_S` | `120` | Seconds to wait after startup before the first cycle |
 | `NOTION_API_KEY` | unset | Optional. Copied to `NOTION_API_TOKEN` for `ntn` if that var is unset. `ntn login` also works. |

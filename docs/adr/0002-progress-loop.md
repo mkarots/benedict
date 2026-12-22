@@ -20,7 +20,7 @@ The product gap: after a night of the process running, project channels were unc
 3. **Issue create is allowed without a confirmation prompt on this path.** Conversation-path `run_github` still tells the model to ask before mutating.
 4. **Ask is blocking.** Unattended actions wait until a human replies in that thread or someone runs `@benedict progress now`.
 5. **Do not open pull requests in v1.** `implement` files or points at an issue and posts in Slack. A later executor (Cursor SDK) can replace that step.
-6. **On by default** when an LLM is configured. `BENEDICT_PROGRESS=0` disables it.
+6. **Off by default.** Set `BENEDICT_PROGRESS=1` to start the timer. Amended 2026-12-22: the original decision turned the loop on whenever an LLM was configured, and `BENEDICT_PROGRESS=0` was the off switch. A local test against a real channel could post in Slack and run `gh issue create` two minutes after launch. `@benedict progress` uses the same switch.
 7. **Record each cycle as an operator-UI run** with `source=progress`.
 
 ## Consequences

@@ -553,7 +553,7 @@ class RepoAgent:
             return error(
                 "Progress loop is not running",
                 "The Slack process needs an LLM (`ANTHROPIC_API_KEY`) and "
-                "`BENEDICT_PROGRESS` must not be `0`.",
+                "`BENEDICT_PROGRESS=1`.",
             )
 
         from benedict.progress.cycle import format_cycle_message

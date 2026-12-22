@@ -179,7 +179,7 @@ Environment variables:
 - `BENEDICT_CHROMA_DB_DIR` - ChromaDB directory (default: `{data_dir}/.chroma_db`)
 - `BENEDICT_STATE_FILE` - State file path (default: `{data_dir}/state.json`)
 - `BENEDICT_OPERATOR_UI_PORT` - Operator console port (default: `8765`)
-- `BENEDICT_PROGRESS` - Unattended progress loop (default: on; set `0` to disable)
+- `BENEDICT_PROGRESS` - Unattended progress loop (default: off; set `1` to enable)
 - `BENEDICT_PROGRESS_INTERVAL_S` - Seconds between progress cycles (default: `21600`)
 - `BENEDICT_PROGRESS_START_DELAY_S` - Delay before first cycle (default: `120`)
 
