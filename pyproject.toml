@@ -1,6 +1,6 @@
 [project]
 name = "benedict"
-version = "0.8.17"
+version = "0.9.3"
 description = "A Slack bot that links channels to repositories and provides intelligent, repo-scoped AI agent conversations"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -71,7 +71,7 @@ Issues = "https://github.com/mkarots/benedict/issues"
 Changelog = "https://github.com/mkarots/benedict/blob/main/CHANGELOG.md"
 
 [project.scripts]
-benedict = "benedict.main:main"
+benedict = "benedict.cli:main"
 benedict-mcp = "benedict.mcp.server:main"
 
 [build-system]

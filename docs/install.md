@@ -55,30 +55,44 @@ Contributors who need tests, lint, and docs tools should follow `CONTRIBUTING.md
 
 ## Environment
 
-Create `.env` in the project directory (or set `BENEDICT_ENV_FILE`):
+Create the Slack app at [api.slack.com/apps](https://api.slack.com/apps): **Create New App** → **From an app manifest**. Paste [`slack-manifest.yaml`](https://github.com/mkarots/benedict/blob/main/slack-manifest.yaml). That file turns Socket Mode on and sets the bot events and scopes Benedict uses.
+
+Then:
+
+1. Create an app-level token with scope `connections:write`. Copy it (`xapp-…`). That is `SLACK_APP_TOKEN`. Slack does not create this token from the manifest.
+2. **Install App** to the workspace. Copy the Bot User OAuth Token (`xoxb-…`). That is `SLACK_BOT_TOKEN`.
+3. Copy the template and paste the three secrets:
 
 ```bash
-SLACK_BOT_TOKEN=xoxb-your-bot-token-here
-SLACK_APP_TOKEN=xapp-your-app-token-here
-ANTHROPIC_API_KEY=your-anthropic-api-key
+cp .env.example .env
 ```
 
-Create the Slack app at [api.slack.com/apps](https://api.slack.com/apps): **Create New App** → **From scratch**. Then:
+`.env` lives in the project directory, or at `BENEDICT_ENV_FILE`. Details: [Slack setup and preflight](slack-setup.md).
+
+If you already created the app by hand, use this table instead of the manifest:
 
 | Page | What to do |
 | --- | --- |
 | Socket Mode | Turn it on. Create an app-level token with scope `connections:write`. Copy it (`xapp-…`). That is `SLACK_APP_TOKEN`. |
-| OAuth & Permissions | Under Bot Token Scopes add `chat:write`, `channels:history`, `channels:read`, `groups:history`, and `groups:read`. |
+| OAuth & Permissions | Under Bot Token Scopes add `chat:write`, `app_mentions:read`, `channels:history`, `channels:read`, `groups:history`, and `groups:read`. |
 | Event Subscriptions | Turn events on. Add the bot events `app_mention`, `message.channels`, and `message.groups`. |
 | Install App | Install to the workspace. Copy the Bot User OAuth Token (`xoxb-…`). That is `SLACK_BOT_TOKEN`. |
 
-`app_mention` covers `@benedict` commands and questions. `message.channels` and `message.groups` deliver thread replies without a mention, progress-question acknowledgments, and background Slack history indexing. `groups:history` and `groups:read` are for private channels.
+`app_mention` covers `@benedict` commands and questions, and needs `app_mentions:read`. `message.channels` and `message.groups` deliver thread replies without a mention, progress-question acknowledgments, and background Slack history indexing. `groups:history` and `groups:read` are for private channels.
 
 After you add or change events or scopes, reinstall the app. If Slack asks, invite the bot to the channel again. An existing Slack app created from an older install table needs the same events, scopes, and reinstall.
 
 Benedict uses Socket Mode. You do not need a public webhook URL. If a token leaks, regenerate it in the Slack app.
 
 Every variable: [Configuration](configuration.md).
+
+## Check setup
+
+```bash
+benedict doctor
+```
+
+Doctor loads `.env`, checks the Slack tokens, bot scopes, Anthropic model access, and repository paths, and prints one line per check. Optional `gh` and `ntn` show as warnings. Fix every `fail` line before starting the bot.
 
 ## Run the Slack bot
 

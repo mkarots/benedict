@@ -2,15 +2,15 @@ Status: Current
 
 # Configuration
 
-Environment variables. Set them in `.env` in the project directory, or point `BENEDICT_ENV_FILE` at another file.
+Environment variables. Copy `.env.example` to `.env` in the project directory, or point `BENEDICT_ENV_FILE` at another file. Then run `benedict doctor`.
 
 ```bash
-SLACK_BOT_TOKEN=xoxb-your-bot-token-here
-SLACK_APP_TOKEN=xapp-your-app-token-here
-ANTHROPIC_API_KEY=your-anthropic-api-key
+SLACK_BOT_TOKEN=
+SLACK_APP_TOKEN=
+ANTHROPIC_API_KEY=
 # Optional
 # ANTHROPIC_MODEL=claude-sonnet-5-6
-# BENEDICT_REPO_SOURCE_DIRS=/Users/you/Projects,/opt/repos
+# BENEDICT_REPO_SOURCE_DIRS=
 ```
 
 | Variable | Default | Purpose |
