@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Design plan and ADR for Operator UI token usage: billed counts on every LLM stage, turn totals, and a spend ledger that survives `runs.jsonl` rotation ([#131](https://github.com/mkarots/benedict/issues/131)). See [docs/TOKEN_USAGE.md](docs/TOKEN_USAGE.md).
 
+## [0.8.18] - 2026-12-23
+
+### Changed
+- README and [Install and run](docs/install.md) install runtime dependencies with `make sync` or `uv pip install -e .`. `make sync-dev` stays the contributor path for tests, lint, and docs tools.
+
 ## [0.8.17] - 2026-12-23
 
 ### Fixed

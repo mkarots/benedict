@@ -17,7 +17,7 @@ Clone Benedict, install dependencies, set tokens, and start the Slack process.
 
 ## Package
 
-Benedict is Apache-2.0. `pyproject.toml` also declares authors, classifiers, keywords, and project URLs (Homepage, Repository, Issues) for GitHub and PyPI. Install from this clone. A PyPI release is not published yet.
+Benedict is Apache-2.0. `pyproject.toml` also declares authors, classifiers, keywords, and project URLs (Homepage, Repository, Issues) for GitHub and PyPI. Install from this clone. Runtime dependencies are the default install. Development tools (`pytest`, `mypy`, `mkdocs`, `pre-commit`) are the `dev` extra. A PyPI release is not published yet.
 
 ## Clone
 
@@ -40,7 +40,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ```bash
 make setup
 source .venv/bin/activate
-make sync-dev
+make sync
 ```
 
 Without Make:
@@ -48,8 +48,10 @@ Without Make:
 ```bash
 uv venv
 source .venv/bin/activate
-uv pip install -e ".[dev]"
+uv pip install -e .
 ```
+
+Contributors who need tests, lint, and docs tools should follow `CONTRIBUTING.md` at the repository root and run `make sync-dev`.
 
 ## Environment
 

@@ -31,7 +31,7 @@ git clone https://github.com/mkarots/benedict.git
 cd benedict
 make setup
 source .venv/bin/activate
-make sync-dev
+make sync
 ```
 
 A clone includes `src/benedict/lib` (logging and date helpers used at startup). Git ignores a `/lib/` directory at the repository root only, not that package.
