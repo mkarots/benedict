@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.8.15] - 2026-12-22
 
 ### Changed
-- The unattended progress loop stays off unless `BENEDICT_PROGRESS=1`. A local run no longer posts in Slack or runs `gh issue create` two minutes after startup. `@benedict progress` uses the same switch. [Progress loop](docs/PROGRESS.md) is the page for that behavior.
+- The unattended progress loop stays off unless `BENEDICT_PROGRESS=1`. A local run no longer posts in Slack or runs `gh issue create` two minutes after startup. `@benedict progress` uses the same switch. [Progress loop](docs/progress.md) is the page for that behavior.
 
 ## [0.8.14] - 2026-12-22
 
