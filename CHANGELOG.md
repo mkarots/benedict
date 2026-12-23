@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Design plan and ADR for Operator UI token usage: billed counts on every LLM stage, turn totals, and a spend ledger that survives `runs.jsonl` rotation ([#131](https://github.com/mkarots/benedict/issues/131)). See [docs/TOKEN_USAGE.md](docs/TOKEN_USAGE.md).
 
+## [0.9.0] - 2026-12-23
+
+### Added
+- Slack app manifest (`slack-manifest.yaml`), `.env.example`, and `benedict doctor`. Create the Slack app from the manifest, copy the template to `.env`, and check tokens, scopes, Anthropic access, and repository paths before `make run`. See [Slack setup and preflight](docs/slack-setup.md).
+
 ## [0.8.17] - 2026-12-23
 
 ### Fixed

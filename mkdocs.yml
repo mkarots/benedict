@@ -57,6 +57,7 @@ nav:
   - Home: index.md
   - Get started:
       - Install and run: install.md
+      - Slack setup and preflight: slack-setup.md
       - MCP: MCP.md
   - Use:
       - Slack commands: commands.md

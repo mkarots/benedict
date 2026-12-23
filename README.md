@@ -36,13 +36,14 @@ make sync
 
 A clone includes `src/benedict/lib` (logging and date helpers used at startup). Git ignores a `/lib/` directory at the repository root only, not that package.
 
-Put Slack tokens and `ANTHROPIC_API_KEY` in `.env`, then:
+Create the Slack app from [`slack-manifest.yaml`](slack-manifest.yaml), copy `.env.example` to `.env`, paste the tokens, then:
 
 ```bash
+benedict doctor
 make run
 ```
 
-Slack app tokens: [docs/install.md](docs/install.md). MCP (Cursor / Claude Code): [docs/MCP.md](docs/MCP.md).
+Slack app setup: [docs/install.md](docs/install.md). MCP (Cursor / Claude Code): [docs/MCP.md](docs/MCP.md).
 
 ## Commands
 

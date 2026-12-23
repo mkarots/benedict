@@ -1,0 +1,27 @@
+display_information:
+  name: Benedict
+  description: Repo-scoped Slack agent for a local checkout
+  background_color: "#1a1a1a"
+features:
+  bot_user:
+    display_name: Benedict
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - channels:history
+      - channels:read
+      - groups:history
+      - groups:read
+settings:
+  event_subscriptions:
+    bot_events:
+      - app_mention
+      - message.channels
+      - message.groups
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

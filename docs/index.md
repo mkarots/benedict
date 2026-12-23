@@ -25,7 +25,7 @@ You can ask the same questions from Cursor or Claude Code. When you want a next 
 4. Optional: connect GitHub or Notion on that machine if you want PRs or a board in the conversation.
 5. Optional: `@benedict progress` when you want a next step.
 
-[Install and run](install.md) · [Commands](commands.md)
+[Install and run](install.md) · [Slack setup and preflight](slack-setup.md) · [Commands](commands.md)
 
 ## What it will not do
 

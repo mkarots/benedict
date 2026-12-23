@@ -1,4 +1,4 @@
-.PHONY: help install install-dev sync sync-dev run mcp test clean format format-check lint type-check check venv setup recreate-env docs docs-build
+.PHONY: help install install-dev sync sync-dev run doctor mcp test clean format format-check lint type-check check venv setup recreate-env docs docs-build
 
 # Default target
 help:
@@ -15,6 +15,7 @@ help:
 	@echo ""
 	@echo "Running:"
 	@echo "  make run         - Run the bot"
+	@echo "  make doctor      - Check tokens, scopes, model access, and repo paths"
 	@echo "  make mcp         - Run the MCP server (stdio)"
 	@echo ""
 	@echo "Development:"
@@ -62,6 +63,10 @@ run:
 		echo "⚠️  Warning: .env file not found. Create one with SLACK_BOT_TOKEN and SLACK_APP_TOKEN"; \
 	fi
 	python3 -m benedict.main
+
+# Check Slack tokens, scopes, Anthropic access, and repository paths.
+doctor:
+	python3 -m benedict.cli doctor
 
 # Run the MCP server (stdio). Cursor/Claude Code launch this as a subprocess.
 mcp:
