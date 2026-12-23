@@ -248,7 +248,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.6.0] - 2026-08-29
 
 ### Added
-- **Progress loop**: while the Slack process is running, Benedict surveys each onboarded repo on a timer and takes at most one next action — a Slack question, a GitHub issue, or an implement-ready note. `@benedict progress` / `progress all` / `progress now` run the same path. Decision: [docs/adr/0002-progress-loop.md](docs/adr/0002-progress-loop.md). Spec: [docs/PROGRESS.md](docs/PROGRESS.md). Disable with `BENEDICT_PROGRESS=0`.
+- **Progress loop**: while the Slack process is running, Benedict surveys each onboarded repo on a timer and takes at most one next action — a Slack question, a GitHub issue, or an implement-ready note. `@benedict progress` / `progress all` / `progress now` run the same path. Decision: [docs/adr/0002-progress-loop.md](docs/adr/0002-progress-loop.md). Spec: [docs/progress.md](docs/progress.md). Disable with `BENEDICT_PROGRESS=0`.
 
 ## [0.5.10] - 2026-08-29
 

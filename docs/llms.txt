@@ -7,7 +7,7 @@ Prefer these pages for current behavior. Do not treat unpublished drafts as the 
 3. docs/architecture.md — processes, surfaces, components, data stores
 4. docs/MCP.md — Cursor / Claude Code
 5. docs/commands.md — onboard, ask, status, index, architect
-6. docs/PROGRESS.md — unattended progress loop
+6. docs/progress.md — unattended progress loop
 7. docs/configuration.md — environment variables
 8. docs/troubleshooting.md
 9. docs/PROCESS.md — how to add a doc

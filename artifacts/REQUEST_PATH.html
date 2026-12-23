@@ -80,7 +80,7 @@
 What Benedict does with a user request, from entry point through routing, prompt building, and tool calls, to the reply — and why each step exists.</p>
 <h2>1. Overview</h2>
 <p><strong>What:</strong>
-This document traces a Benedict request. It covers Slack mentions, Slack thread replies, and MCP <code>ask_benedict</code>. It names the code that runs, what the model sees, and which tools (if any) the model may call. The unattended progress loop is a separate path: <a href="../docs/PROGRESS.md">PROGRESS.md</a>.</p>
+This document traces a Benedict request. It covers Slack mentions, Slack thread replies, and MCP <code>ask_benedict</code>. It names the code that runs, what the model sees, and which tools (if any) the model may call. The unattended progress loop is a separate path: <a href="../docs/progress.md">progress.md</a>.</p>
 <p><strong>Why:</strong>
 Slack and MCP share data (state, workspaces, index) but they do <strong>not</strong> share one request handler. Existing architecture docs list modules. They do not say which path a request takes, or why two LLM tool mechanisms exist.</p>
 <p><strong>When to use:</strong>

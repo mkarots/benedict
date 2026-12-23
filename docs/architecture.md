@@ -18,14 +18,14 @@ Invite the bot, connect a local folder, that channel has a brain. The same memor
 - You need to know which process owns a behavior
 - You are tracing a Slack mention, MCP call, progress cycle, or chat-API turn
 
-Related pages: [Install and run](install.md), [Slack commands](commands.md), [MCP](MCP.md), [Progress loop](PROGRESS.md), [Configuration](configuration.md). Product decision: `docs/adr/0004-product-shape.md`.
+Related pages: [Install and run](install.md), [Slack commands](commands.md), [MCP](MCP.md), [Progress loop](progress.md), [Configuration](configuration.md). Product decision: `docs/adr/0004-product-shape.md`.
 
 ## 2. Non-Goals
 
 This page does not:
 
 - Specify a future container sandbox, coding executor, or rooted `read_file` tool
-- Replace [MCP](MCP.md), [Progress loop](PROGRESS.md), or [Configuration](configuration.md)
+- Replace [MCP](MCP.md), [Progress loop](progress.md), or [Configuration](configuration.md)
 - Describe Space or any other product
 - Treat MCP or the chat API as a second SKU, index, or product name
 

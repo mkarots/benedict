@@ -60,7 +60,7 @@ nav:
       - MCP: MCP.md
   - Use:
       - Slack commands: commands.md
-      - Progress loop: PROGRESS.md
+      - Progress loop: progress.md
   - Reference:
       - System design: architecture.md
       - Configuration: configuration.md
