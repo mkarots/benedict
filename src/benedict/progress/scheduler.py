@@ -16,8 +16,15 @@ DEFAULT_START_DELAY_S = 120
 
 
 def progress_enabled() -> bool:
-    raw = os.environ.get("BENEDICT_PROGRESS", "1").strip().lower()
-    return raw not in {"0", "false", "off", "no"}
+    """True only when BENEDICT_PROGRESS is set to an on value.
+
+    Unset and blank stay off so a local run does not post to Slack or
+    create GitHub issues two minutes after startup.
+    """
+    raw = os.environ.get("BENEDICT_PROGRESS")
+    if raw is None or not raw.strip():
+        return False
+    return raw.strip().lower() not in {"0", "false", "off", "no"}
 
 
 def _int_env(name: str, default: int) -> int:

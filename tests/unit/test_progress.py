@@ -3,6 +3,8 @@
 import json
 from unittest.mock import Mock
 
+import pytest
+
 from benedict.agent import RepoAgent
 from benedict.tools.tool_framework import ToolResult
 from benedict.progress.cycle import ProgressService, format_cycle_message
@@ -395,13 +397,25 @@ def test_scheduler_stops_before_cycle():
     service.run_all.assert_not_called()
 
 
-def test_progress_enabled(monkeypatch):
+def test_progress_enabled_defaults_off(monkeypatch):
     monkeypatch.delenv("BENEDICT_PROGRESS", raising=False)
+    assert progress_enabled() is False
+    monkeypatch.setenv("BENEDICT_PROGRESS", "")
+    assert progress_enabled() is False
+    monkeypatch.setenv("BENEDICT_PROGRESS", "   ")
+    assert progress_enabled() is False
+
+
+@pytest.mark.parametrize("value", ["0", "false", "off", "no", "FALSE", " Off "])
+def test_progress_enabled_explicit_off(monkeypatch, value):
+    monkeypatch.setenv("BENEDICT_PROGRESS", value)
+    assert progress_enabled() is False
+
+
+@pytest.mark.parametrize("value", ["1", "true", "on", "yes", "TRUE"])
+def test_progress_enabled_explicit_on(monkeypatch, value):
+    monkeypatch.setenv("BENEDICT_PROGRESS", value)
     assert progress_enabled() is True
-    monkeypatch.setenv("BENEDICT_PROGRESS", "0")
-    assert progress_enabled() is False
-    monkeypatch.setenv("BENEDICT_PROGRESS", "false")
-    assert progress_enabled() is False
 
 
 def test_is_progress_command(temp_state_file):
@@ -420,6 +434,7 @@ def test_handle_progress_without_service(temp_state_file):
     reply = agent.handle_progress("C1", "progress")
     assert reply.success is False
     assert "not running" in reply.text().lower()
+    assert "BENEDICT_PROGRESS=1" in reply.text()
 
 
 def test_handle_progress_this_channel(tmp_path, temp_state_file):

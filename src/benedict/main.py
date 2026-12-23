@@ -190,7 +190,7 @@ def main() -> None:
         progress_scheduler.start()
         logger.info("✅ Progress loop enabled")
     elif not progress_enabled():
-        logger.info("Progress loop disabled (BENEDICT_PROGRESS=0)")
+        logger.info("Progress loop disabled (set BENEDICT_PROGRESS=1 to enable)")
     else:
         logger.info("Progress loop skipped (no LLM)")
 
