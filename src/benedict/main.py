@@ -40,10 +40,8 @@ else:
     logger.info("NOTION_API_KEY is not set")
 
 
-def main() -> None:
-    """Root composition - wire everything together."""
-
-    # Validate environment variables
+def require_slack_tokens() -> tuple[str, str]:
+    """Return Slack tokens from the environment without logging their values."""
     bot_token = os.environ.get("SLACK_BOT_TOKEN")
     app_token = os.environ.get("SLACK_APP_TOKEN")
 
@@ -55,10 +53,18 @@ def main() -> None:
         logger.error("SLACK_APP_TOKEN not found in environment variables")
         raise ValueError("Missing SLACK_APP_TOKEN")
 
+    logger.info("SLACK_BOT_TOKEN is set")
+    logger.info("SLACK_APP_TOKEN is set")
+    return bot_token, app_token
+
+
+def main() -> None:
+    """Root composition - wire everything together."""
+
+    bot_token, app_token = require_slack_tokens()
+
     logger.info("=" * 60)
     logger.info("Starting Slack Repo Agent...")
-    logger.info(f"Bot Token: {bot_token[:20]}...")
-    logger.info(f"App Token: {app_token[:20]}...")
     logger.info("=" * 60)
 
     # Create LLM (optional - can be None for stub mode)
