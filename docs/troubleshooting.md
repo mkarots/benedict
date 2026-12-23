@@ -4,11 +4,11 @@ Status: Current
 
 **`ModuleNotFoundError: No module named 'benedict.lib'`.** You cloned before those files were tracked. Pull the latest `main` and confirm `src/benedict/lib/logging.py` exists.
 
-**Bot does not respond.** Confirm the process is running, the bot is in the channel, and you @mentioned it (or replied in a thread Benedict already joined). Check the terminal log. Event Subscriptions must include `app_mention`.
+**Bot does not respond.** Confirm the process is running, the bot is in the channel, and you @mentioned it (or replied in a thread Benedict already joined). Check the terminal log. Event Subscriptions must include `app_mention`. Thread replies without a mention also need `message.channels` in public channels and `message.groups` in private channels.
 
 **Missing `SLACK_BOT_TOKEN` or `SLACK_APP_TOKEN`.** `.env` must exist in the project directory (or at `BENEDICT_ENV_FILE`). Names must match, with no spaces around `=`. Restart after you edit. Tokens come from [Install and run](install.md).
 
-**Bot cannot read channel history.** Add `channels:history` under Bot Token Scopes, reinstall the app, and invite the bot to the channel.
+**Bot cannot read channel history.** Add `channels:history` under Bot Token Scopes. In private channels also add `groups:history` and `groups:read`. Reinstall the app, and invite the bot to the channel.
 
 **Channel is not onboarded.** Run `@benedict onboard repo org/repo` against a directory that exists locally.
 
