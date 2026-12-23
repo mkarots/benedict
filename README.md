@@ -20,8 +20,6 @@ Each channel is one project. You point the channel at a local folder. Benedict a
 
 You can ask the same questions from Cursor or Claude Code. When you want a next step, it can ask, open a GitHub issue, or mark work as ready to implement.
 
-Python 3.10+. Version 0.8.15. It does not download the project from GitHub for you.
-
 Package name, authors, classifiers, keywords, and project URLs live in [`pyproject.toml`](pyproject.toml).
 
 **Full documentation** (what ships, install, commands, system design): run `make docs` and open `http://127.0.0.1:8000`.

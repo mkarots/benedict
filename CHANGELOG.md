@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Design plan and ADR for Operator UI token usage: billed counts on every LLM stage, turn totals, and a spend ledger that survives `runs.jsonl` rotation ([#131](https://github.com/mkarots/benedict/issues/131)). See [docs/TOKEN_USAGE.md](docs/TOKEN_USAGE.md).
 
+## [0.8.16] - 2026-12-23
+
+### Fixed
+- [Install and run](docs/install.md) lists the Slack bot events `app_mention`, `message.channels`, and `message.groups`, and the scopes `chat:write`, `channels:history`, `channels:read`, `groups:history`, and `groups:read`. Thread replies without a mention, progress-question acknowledgments, and Slack history indexing need those subscriptions. [Troubleshooting](docs/troubleshooting.md) names the same events and private-channel scopes.
+
 ## [0.8.15] - 2026-12-22
 
 ### Changed
