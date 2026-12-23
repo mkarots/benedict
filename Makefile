@@ -170,7 +170,8 @@ venv: check-uv
 
 setup: venv
 	@echo "Setting up development environment..."
-	@echo "✅ Virtual environment ready. Next: source .venv/bin/activate && make sync-dev"
+	@echo "✅ Virtual environment ready. Next: source .venv/bin/activate && make sync"
+	@echo "Contributors: make sync-dev"
 
 # Sync dependencies (uv's recommended way - same as install but clearer intent)
 sync:
