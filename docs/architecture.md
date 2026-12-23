@@ -18,14 +18,14 @@ Invite the bot, connect a local folder, that channel has a brain. The same memor
 - You need to know which process owns a behavior
 - You are tracing a Slack mention, MCP call, progress cycle, or chat-API turn
 
-Related pages: [Install and run](install.md), [Slack commands](commands.md), [MCP](MCP.md), [Progress loop](PROGRESS.md), [Configuration](configuration.md). Product decision: `docs/adr/0004-product-shape.md`.
+Related pages: [Install and run](install.md), [Slack commands](commands.md), [MCP](MCP.md), [Progress loop](progress.md), [Configuration](configuration.md). Product decision: `docs/adr/0004-product-shape.md`.
 
 ## 2. Non-Goals
 
 This page does not:
 
 - Specify a future container sandbox, coding executor, or rooted `read_file` tool
-- Replace [MCP](MCP.md), [Progress loop](PROGRESS.md), or [Configuration](configuration.md)
+- Replace [MCP](MCP.md), [Progress loop](progress.md), or [Configuration](configuration.md)
 - Describe Space or any other product
 - Treat MCP or the chat API as a second SKU, index, or product name
 
@@ -294,7 +294,7 @@ Step 4: In Cursor, `ask_benedict` answers from the same index. No Slack history.
 
 Step 5: A local client posts `POST http://127.0.0.1:8766/v1/chat` with that channel id. `RepoAgent.handle_conversation` runs. The row is `source=phone`.
 
-Step 6: If the progress loop is on, hours later it snapshots the repo, files one issue or asks one question, and records `source=progress`. See [Progress loop](PROGRESS.md).
+Step 6: If the progress loop is on, hours later it snapshots the repo, files one issue or asks one question, and records `source=progress`. See [Progress loop](progress.md).
 
 Result: one repo, one memory, four surfaces, a visible trace. Nothing left the workspace except `gh` / `ntn` / Slack as those tools allow.
 

@@ -25,7 +25,7 @@ def test_docs_hrefs_become_in_site_paths():
     assert hooks.rewrite_root_href("docs/adr/0001-local-operator-ui.md") == (
         "https://github.com/mkarots/benedict/blob/main/docs/adr/0001-local-operator-ui.md"
     )
-    assert hooks.rewrite_root_href("docs/PROGRESS.md#overview") == "PROGRESS.md#overview"
+    assert hooks.rewrite_root_href("docs/progress.md#overview") == "progress.md#overview"
     assert hooks.rewrite_root_href("CHANGELOG.md") == "changelog.md"
     assert hooks.rewrite_root_href("README.md") == "index.md"
     assert hooks.rewrite_root_href("docs/README.md") == "index.md"

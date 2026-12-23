@@ -28,7 +28,7 @@ or:
 python -m benedict.mcp
 ```
 
-The MCP process does not start Slack. It reads the same `state.json`, workspaces, and index. See [docs/MCP.md](../docs/MCP.md). The unattended progress loop runs only in the Slack process. See [docs/PROGRESS.md](../docs/PROGRESS.md).
+The MCP process does not start Slack. It reads the same `state.json`, workspaces, and index. See [docs/MCP.md](../docs/MCP.md). The unattended progress loop runs only in the Slack process. See [docs/progress.md](../docs/progress.md).
 
 For what happens on a user request (routing, prompt building, tool calls, Slack vs MCP), see `artifacts/REQUEST_PATH.html`. Slack and MCP share that data directory. They do not share `RepoAgent`.
 

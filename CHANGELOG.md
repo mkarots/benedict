@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.8.15] - 2026-12-22
 
 ### Changed
-- The unattended progress loop stays off unless `BENEDICT_PROGRESS=1`. A local run no longer posts in Slack or runs `gh issue create` two minutes after startup. `@benedict progress` uses the same switch. [Progress loop](docs/PROGRESS.md) is the page for that behavior.
+- The unattended progress loop stays off unless `BENEDICT_PROGRESS=1`. A local run no longer posts in Slack or runs `gh issue create` two minutes after startup. `@benedict progress` uses the same switch. [Progress loop](docs/progress.md) is the page for that behavior.
 
 ## [0.8.14] - 2026-12-22
 
@@ -253,7 +253,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.6.0] - 2026-08-29
 
 ### Added
-- **Progress loop**: while the Slack process is running, Benedict surveys each onboarded repo on a timer and takes at most one next action — a Slack question, a GitHub issue, or an implement-ready note. `@benedict progress` / `progress all` / `progress now` run the same path. Decision: [docs/adr/0002-progress-loop.md](docs/adr/0002-progress-loop.md). Spec: [docs/PROGRESS.md](docs/PROGRESS.md). Disable with `BENEDICT_PROGRESS=0`.
+- **Progress loop**: while the Slack process is running, Benedict surveys each onboarded repo on a timer and takes at most one next action — a Slack question, a GitHub issue, or an implement-ready note. `@benedict progress` / `progress all` / `progress now` run the same path. Decision: [docs/adr/0002-progress-loop.md](docs/adr/0002-progress-loop.md). Spec: [docs/progress.md](docs/progress.md). Disable with `BENEDICT_PROGRESS=0`.
 
 ## [0.5.10] - 2026-08-29
 

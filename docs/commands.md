@@ -13,7 +13,7 @@ Mention `@benedict` (or `@agent`) in the channel.
 | `link notion <url>` | Sets this channel's default Notion page or database for `run_notion`. |
 | `unlink notion` | Clears the Notion mapping. Does not offboard the repo. |
 | `onboard architect` | Marks the channel as the architect channel for cross-project questions. |
-| `progress` | Run the progress loop for this channel. Add `all` for every onboarded repo, `now` to ignore a pending question. See [Progress loop](PROGRESS.md). |
+| `progress` | Run the progress loop for this channel. Add `all` for every onboarded repo, `now` to ignore a pending question. See [Progress loop](progress.md). |
 | Any other question | Repo-scoped conversation with search, LLM, `run_github`, and `run_notion`. |
 
 GitHub issue/PR requests stay on the conversation path. Asking for `.metadata.benedict` contents (file metadata, list key files, repository summary) may use a short metadata-tool shortcut. That shortcut does not run GitHub; if it fails, Benedict falls through to conversation.
@@ -28,7 +28,7 @@ MCP is not a Slack command. See [MCP](MCP.md).
 2. Onboard: `@benedict onboard repo acme/widget`
 3. Confirm: `@benedict status`
 4. Ask: `@benedict what's the architecture?`
-5. `@benedict progress` picks a next step for this channel when the progress loop is on. See [Progress loop](PROGRESS.md). Add `all` for every onboarded repo.
+5. `@benedict progress` picks a next step for this channel when the progress loop is on. See [Progress loop](progress.md). Add `all` for every onboarded repo.
 
 ## Onboard a channel
 
