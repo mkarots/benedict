@@ -32,7 +32,7 @@ Not responsible for:
 | App manifest | `slack-manifest.yaml`. Slack reads it to create the app with Socket Mode, bot events, and bot scopes already set. |
 | `.env.example` | Checked-in template with empty `SLACK_BOT_TOKEN`, `SLACK_APP_TOKEN`, and `ANTHROPIC_API_KEY`. Copy it to `.env`. |
 | `benedict doctor` | Preflight command. Loads `.env`, runs the checks below, prints one line per check, and exits non-zero if any required check fails. |
-| Required bot scopes | `chat:write`, `channels:history`, `channels:read`, `groups:history`, `groups:read` |
+| Required bot scopes | `chat:write`, `app_mentions:read`, `channels:history`, `channels:read`, `groups:history`, `groups:read` |
 
 ## 4. High-Level Design
 
@@ -67,7 +67,7 @@ Required checks:
 | --- | --- |
 | Environment | `SLACK_BOT_TOKEN`, `SLACK_APP_TOKEN`, and `ANTHROPIC_API_KEY` are set |
 | Slack bot token | `auth.test` succeeds |
-| Slack scopes | `auth.test` response headers include the five required bot scopes |
+| Slack scopes | `auth.test` response headers include the six required bot scopes |
 | Slack app token | Token starts with `xapp-` and `apps.connections.open` succeeds |
 | Anthropic | `models.retrieve` succeeds for `ANTHROPIC_MODEL` (default `claude-sonnet-5-6`) |
 | Repositories | Each path in `BENEDICT_REPO_SOURCE_DIRS` (default `~/Projects`) exists and is readable |

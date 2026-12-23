@@ -14,6 +14,7 @@ from benedict.doctor import (
     check_slack_app_token,
     check_slack_bot_token,
     check_slack_scopes,
+    color_enabled,
     doctor_exit_code,
     format_result,
     run_checks,
@@ -39,7 +40,8 @@ class FakeClient:
             raise self._auth_error
         return self._auth
 
-    def apps_connections_open(self):
+    def apps_connections_open(self, *, app_token: str):
+        self.opened_app_token = app_token
         if self._connections_error:
             raise self._connections_error
         return self._connections
@@ -120,6 +122,7 @@ def test_check_slack_scopes_reports_missing_private_channel_scopes():
     result = check_slack_scopes(response)
 
     assert result.ok is False
+    assert "app_mentions:read" in result.detail
     assert "groups:history" in result.detail
     assert "groups:read" in result.detail
 
@@ -156,6 +159,7 @@ def test_check_slack_app_token_opens_socket_mode():
     result = check_slack_app_token("xapp-test-token", client)
 
     assert result.ok is True
+    assert client.opened_app_token == "xapp-test-token"
     assert "wss://" not in result.detail
 
 
@@ -307,6 +311,38 @@ def test_format_result_never_needs_token_values():
     )
     assert line.startswith("ok")
     assert "xoxb-" not in line
+    assert "\033[" not in line
+
+
+def test_format_result_colors_status_labels():
+    ok = format_result(CheckResult(name="environment", ok=True, detail="set"), color=True)
+    warn = format_result(
+        CheckResult(name="github cli", ok=True, detail="missing", warning=True),
+        color=True,
+    )
+    fail = format_result(CheckResult(name="anthropic", ok=False, detail="bad key"), color=True)
+
+    assert "\033[32mok" in ok
+    assert "\033[33mwarn" in warn
+    assert "\033[31mfail" in fail
+    assert ok.endswith("environment: set")
+
+
+def test_color_enabled_respects_no_color_and_tty(monkeypatch):
+    class Tty:
+        def isatty(self):
+            return True
+
+    class Pipe:
+        def isatty(self):
+            return False
+
+    monkeypatch.delenv("NO_COLOR", raising=False)
+    assert color_enabled(Tty()) is True
+    assert color_enabled(Pipe()) is False
+
+    monkeypatch.setenv("NO_COLOR", "1")
+    assert color_enabled(Tty()) is False
 
 
 def test_run_doctor_prints_checks_without_token_values(monkeypatch, capsys, tmp_path):

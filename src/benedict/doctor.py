@@ -5,9 +5,10 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Iterable, List, Optional, Sequence
+from typing import Any, Callable, Iterable, List, Optional, Sequence, TextIO
 
 from slack_sdk import WebClient
 from slack_sdk.errors import SlackApiError
@@ -17,6 +18,7 @@ from benedict.paths import load_runtime_env
 
 REQUIRED_BOT_SCOPES = (
     "chat:write",
+    "app_mentions:read",
     "channels:history",
     "channels:read",
     "groups:history",
@@ -99,7 +101,7 @@ def check_slack_app_token(app_token: str, client: Any) -> CheckResult:
     if not app_token.startswith("xapp-"):
         return _fail("slack app token", "SLACK_APP_TOKEN must start with xapp-")
     try:
-        response = client.apps_connections_open()
+        response = client.apps_connections_open(app_token=app_token)
     except SlackApiError as exc:
         error = exc.response.get("error") if exc.response is not None else str(exc)
         return _fail("slack app token", str(error))
@@ -163,14 +165,38 @@ def check_notion_cli(which: Callable[[str], Optional[str]] = shutil.which) -> Ch
     return _warn("notion cli", "ntn is not installed and NOTION_API_KEY is unset")
 
 
-def format_result(result: CheckResult) -> str:
+_RESET = "\033[0m"
+_STATUS_COLORS = {
+    "ok": "\033[32m",
+    "warn": "\033[33m",
+    "fail": "\033[31m",
+}
+
+
+def color_enabled(stream: Optional[TextIO] = None) -> bool:
+    """Use colour when stdout is a terminal and NO_COLOR is unset."""
+    if os.environ.get("NO_COLOR"):
+        return False
+    target = sys.stdout if stream is None else stream
+    isatty = getattr(target, "isatty", None)
+    return bool(callable(isatty) and isatty())
+
+
+def _paint(text: str, color: str, enabled: bool) -> str:
+    if not enabled:
+        return text
+    return f"{color}{text}{_RESET}"
+
+
+def format_result(result: CheckResult, *, color: bool = False) -> str:
     if result.warning:
         status = "warn"
     elif result.ok:
         status = "ok"
     else:
         status = "fail"
-    return f"{status:4}  {result.name}: {result.detail}"
+    label = _paint(f"{status:4}", _STATUS_COLORS[status], color)
+    return f"{label}  {result.name}: {result.detail}"
 
 
 def run_checks(
@@ -230,11 +256,18 @@ def run_doctor() -> int:
     """Load environment, print check lines, and return a process exit code."""
     load_runtime_env()
     results = run_checks()
+    use_color = color_enabled()
     for result in results:
-        print(format_result(result))
+        print(format_result(result, color=use_color))
     code = doctor_exit_code(results)
     if code == 0:
-        print("doctor: ready")
+        print(_paint("doctor: ready", _STATUS_COLORS["ok"], use_color))
     else:
-        print("doctor: fix the failed checks before starting Benedict")
+        print(
+            _paint(
+                "doctor: fix the failed checks before starting Benedict",
+                _STATUS_COLORS["fail"],
+                use_color,
+            )
+        )
     return code

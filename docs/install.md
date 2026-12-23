@@ -74,11 +74,11 @@ If you already created the app by hand, use this table instead of the manifest:
 | Page | What to do |
 | --- | --- |
 | Socket Mode | Turn it on. Create an app-level token with scope `connections:write`. Copy it (`xapp-…`). That is `SLACK_APP_TOKEN`. |
-| OAuth & Permissions | Under Bot Token Scopes add `chat:write`, `channels:history`, `channels:read`, `groups:history`, and `groups:read`. |
+| OAuth & Permissions | Under Bot Token Scopes add `chat:write`, `app_mentions:read`, `channels:history`, `channels:read`, `groups:history`, and `groups:read`. |
 | Event Subscriptions | Turn events on. Add the bot events `app_mention`, `message.channels`, and `message.groups`. |
 | Install App | Install to the workspace. Copy the Bot User OAuth Token (`xoxb-…`). That is `SLACK_BOT_TOKEN`. |
 
-`app_mention` covers `@benedict` commands and questions. `message.channels` and `message.groups` deliver thread replies without a mention, progress-question acknowledgments, and background Slack history indexing. `groups:history` and `groups:read` are for private channels.
+`app_mention` covers `@benedict` commands and questions, and needs `app_mentions:read`. `message.channels` and `message.groups` deliver thread replies without a mention, progress-question acknowledgments, and background Slack history indexing. `groups:history` and `groups:read` are for private channels.
 
 After you add or change events or scopes, reinstall the app. If Slack asks, invite the bot to the channel again. An existing Slack app created from an older install table needs the same events, scopes, and reinstall.
 

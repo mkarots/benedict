@@ -10,6 +10,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Design plan and ADR for Operator UI token usage: billed counts on every LLM stage, turn totals, and a spend ledger that survives `runs.jsonl` rotation ([#131](https://github.com/mkarots/benedict/issues/131)). See [docs/TOKEN_USAGE.md](docs/TOKEN_USAGE.md).
 
+## [0.9.3] - 2026-12-23
+
+### Fixed
+- `slack-manifest.yaml` includes bot scope `app_mentions:read`. Slack rejects `app_mention` without that scope and reports the error on `event_subscriptions`. `benedict doctor` now requires the same scope.
+
+## [0.9.2] - 2026-12-23
+
+### Changed
+- `benedict doctor` colours `ok`, `warn`, and `fail` when stdout is a terminal. Set `NO_COLOR` to keep plain text.
+
+## [0.9.1] - 2026-12-23
+
+### Fixed
+- `benedict doctor` passes `SLACK_APP_TOKEN` to Slack `apps.connections.open`. The previous call omitted the required `app_token` argument and failed even when the token was valid.
+
 ## [0.9.0] - 2026-12-23
 
 ### Added

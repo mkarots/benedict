@@ -18,6 +18,7 @@ def test_manifest_lists_required_events_and_scopes():
 
     assert data["settings"]["socket_mode_enabled"] is True
     assert scopes == list(REQUIRED_BOT_SCOPES)
+    assert "app_mentions:read" in scopes
     assert events == ["app_mention", "message.channels", "message.groups"]
 
 
